@@ -59,8 +59,8 @@ test("non-.sql entries are dropped (readdir also yields the auth/ directory)", (
 test("the auth schema ships outside the globbed directory", () => {
   const migrationsDir = join(projectRoot(), "migrations");
   assert.deepEqual(pendingMigrations(readdirSync(migrationsDir), []), [
-    { name: "0001_shop_orders.sql", path: join(migrationsDir, "0001_shop_orders.sql") },
-    { name: "0002_shop_order_seal.sql", path: join(migrationsDir, "0002_shop_order_seal.sql") },
+    { name: "0001_shop_orders.sql", path: "0001_shop_orders.sql" },
+    { name: "0002_shop_order_seal.sql", path: "0002_shop_order_seal.sql" },
   ]);
   assert.ok(readdirSync(join(migrationsDir, "auth")).includes("0001_auth.sql"));
 });
